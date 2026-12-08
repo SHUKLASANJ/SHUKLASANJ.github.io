@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f4fafd">
 <meta name="description" content="Sanjay Shukla, postdoctoral researcher at Eindhoven University of Technology. Turbulence, superfluids, neutron stars and multiphase flows.">
 
-<!-- Logo as browser-tab icon (logo.svg + PNG fallbacks for older browsers / phones) -->
+<!-- Logo as browser-tab icon -->
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,333 +17,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-<style>
-/* =========================================================
-   COLOURS & FONTS — change them here
-   ========================================================= */
-:root{
-  --bg:      #f4fafd;
-  --ink:     #0d2233;   /* headings */
-  --body:    #2c4354;   /* text */
-  --muted:   #5f7686;
-  --line:    rgba(13,60,90,.12);
-  --accent:  #0a7fa1;   /* links & small highlights */
-  --glass:   rgba(255,255,255,.6);
-  --shadow:  0 24px 60px -30px rgba(20,90,130,.35);
-  --head: "Instrument Serif", Georgia, serif;
-  --text: "Source Serif 4", Georgia, serif;
-  --ui:   "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --maxw: 1080px;
-}
-
-/* ---------- base ---------- */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:var(--text);font-size:18px;line-height:1.7;color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(10,127,161,.3);transition:border-color .2s,color .2s}
-a:hover{border-color:var(--accent)}
-img,video{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--head);font-weight:400;color:var(--ink);line-height:1.1}
-em{font-style:italic}
-::selection{background:rgba(10,127,161,.16)}
-
-.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
-
-/* soft colour behind the page so the glass has something to blur */
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.ambient span{position:absolute;border-radius:50%;filter:blur(110px);opacity:.45}
-.ambient span:nth-child(1){width:40vw;height:40vw;left:-14vw;top:35vh;background:#c4f0fc}
-.ambient span:nth-child(2){width:34vw;height:34vw;right:-12vw;top:70vh;background:#e4defd}
-
-.glass{
-  background:var(--glass);
-  border:1px solid rgba(255,255,255,.85);
-  border-radius:20px;
-  backdrop-filter:blur(20px) saturate(160%);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);
-  box-shadow:0 0 0 1px var(--line), var(--shadow);
-}
-
-/* ---------- navigation ---------- */
-/* full-width frosted bar; each link is its own rounded tile */
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;height:76px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:0 28px;
-  background:rgba(226,243,250,.55);
-  backdrop-filter:blur(18px) saturate(160%);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
-  border-bottom:1px solid rgba(13,60,90,.08);
-}
-.nav .brand{display:flex;align-items:center;gap:12px;font-family:var(--head);font-size:1.6rem;color:var(--ink);border:0;white-space:nowrap}
-.nav .brand svg{width:40px;height:40px;flex:none;transition:transform .6s ease}
-.nav .brand:hover svg{transform:rotate(-180deg)}
-.nav ul{display:flex;gap:8px;list-style:none}
-.nav ul a{
-  display:block;font-family:var(--ui);font-size:.95rem;color:var(--ink);border:0;
-  padding:10px 18px;border-radius:9px;
-  background:rgba(13,60,90,.07);
-  transition:background .2s,color .2s;
-}
-.nav ul a:hover{background:rgba(13,60,90,.14)}
-.nav ul a.active{background:rgba(10,127,161,.16);color:var(--accent)}
-.nav-toggle{display:none;width:44px;height:44px;border-radius:9px;border:0;background:rgba(13,60,90,.07);color:var(--ink);cursor:pointer;place-items:center}
-.nav-toggle svg{width:22px;height:22px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-2;background:#d6f6fd}
-.hero-bg video,.hero-bg img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(244,250,253,0) 72%,var(--bg) 100%)}
-.hero .container{display:flex;flex-direction:column;align-items:center;gap:34px;padding-top:110px;padding-bottom:50px}
-
-/* scroll-down button under the profile card */
-.scroll-down{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;color:var(--muted);
-  font-family:var(--ui);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.scroll-down .ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--ink);
-  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.95);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(13,60,90,.07),0 10px 22px -12px rgba(20,90,130,.55);
-  animation:bob 2.2s ease-in-out infinite}
-.scroll-down .ring svg{width:20px;height:20px}
-.scroll-down:hover{color:var(--accent)}
-.scroll-down:hover .ring{color:var(--accent)}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-
-.card{width:100%;max-width:520px;padding:36px 34px 30px;text-align:center}
-.avatar{width:180px;height:180px;margin:0 auto 22px;border-radius:50%;overflow:hidden;background:#dff5fc;border:4px solid #fff;box-shadow:0 10px 30px -12px rgba(20,90,130,.45)}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.card h1{font-size:2.7rem;margin-bottom:6px}
-.card .role{font-family:var(--ui);font-size:.95rem;color:var(--ink);font-weight:500}
-.card .place{font-family:var(--ui);font-size:.88rem;color:var(--muted);line-height:1.55;margin-top:4px}
-.card .interests{font-family:var(--ui);font-size:.86rem;color:var(--body);line-height:1.55;margin:14px auto 0;max-width:42ch}
-.card .interests span{font-weight:600;color:var(--ink)}
-.card hr{border:0;border-top:1px solid var(--line);margin:22px 0 18px}
-/* glassy social buttons — each glows in its own brand colour on hover */
-.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-.socials a{
-  --c: var(--accent);                         /* hover colour (set per icon below) */
-  position:relative;overflow:hidden;
-  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
-  color:#36505f;
-  background:linear-gradient(150deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 100%);
-  border:1px solid rgba(255,255,255,.95);
-  backdrop-filter:blur(14px) saturate(180%);
-  -webkit-backdrop-filter:blur(14px) saturate(180%);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,1),
-    inset 0 -8px 14px rgba(10,127,161,.08),
-    0 0 0 1px rgba(13,60,90,.07),
-    0 10px 22px -12px rgba(20,90,130,.55);
-  transition:transform .25s ease, color .25s ease, box-shadow .25s ease, background .25s ease;
-}
-.socials a::before{                            /* glossy highlight on the top half */
-  content:"";position:absolute;left:10%;right:10%;top:3px;height:45%;border-radius:50%;
-  background:linear-gradient(to bottom,rgba(255,255,255,.9),rgba(255,255,255,0));
-  pointer-events:none;
-}
-.socials a:hover{
-  transform:translateY(-3px);
-  color:var(--c);
-  background:linear-gradient(150deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 100%);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,1),
-    inset 0 -8px 14px rgba(10,127,161,.06),
-    0 0 0 1px rgba(13,60,90,.07),
-    0 16px 28px -12px rgba(20,90,130,.6),
-    0 0 22px -6px var(--c);
-}
-.socials svg{width:22px;height:22px;position:relative}
-.socials a[aria-label="Email"]{--c:#0a7fa1}
-.socials a[aria-label="Google Scholar"]{--c:#4285f4}
-.socials a[aria-label="LinkedIn"]{--c:#0a66c2}
-.socials a[aria-label="X"]{--c:#111111}
-.socials a[aria-label="ResearchGate"]{--c:#00a99d}
-
-/* optional small caption for the background animation */
-.bg-caption{position:absolute;left:28px;bottom:22px;font-family:var(--ui);font-size:.75rem;color:var(--muted);max-width:40ch}
-
-/* ---------- sections ---------- */
-section{padding:110px 0}
-section h2{font-size:clamp(2.4rem,4.6vw,3.4rem);margin-bottom:28px}
-.intro{max-width:62ch;margin-bottom:48px}
-
-/* About */
-#about h2{font-size:clamp(3.4rem,8vw,6rem);margin-bottom:34px}
-.about-lead{font-family:var(--head);font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.3;color:var(--ink);max-width:30ch}
-.about-lead em{color:var(--accent)}
-.about-body{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;margin-top:56px}
-.about-body p+p{margin-top:1.1em}
-.facts{list-style:none;border-top:1px solid var(--line)}
-.facts li{padding:16px 0;border-bottom:1px solid var(--line)}
-.facts .when{font-family:var(--ui);font-size:.78rem;color:var(--muted);display:block;margin-bottom:2px}
-.facts b{font-weight:600;color:var(--ink)}
-.facts .when{font-weight:500;letter-spacing:.02em}
-
-/* Research: intro, directions */
-.tagline{font-family:var(--head);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3;color:var(--ink);max-width:34ch;margin-bottom:28px}
-.intro p+p{margin-top:1em}
-.subhead{font-family:var(--ui);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 14px}
-.directions{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-bottom:48px;border-top:1px solid var(--line)}
-.directions li{border-bottom:1px solid var(--line)}
-.directions a{display:flex;align-items:baseline;gap:16px;padding:16px 0;border:0;color:var(--ink);font-size:1.05rem;transition:color .2s}
-.directions a:hover{color:var(--accent)}
-.directions .n{font-family:var(--head);font-size:1.7rem;color:var(--accent);line-height:1;min-width:1.2ch}
-.span-note{max-width:62ch;margin-bottom:40px}
-
-/* Research: scale strip */
-.scales{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:90px}
-.scales > div{padding:20px 14px 18px;border-left:1px solid var(--line)}
-.scales > div:first-child{border-left:0;padding-left:0}
-.scales .mag{font-family:var(--head);font-size:1.6rem;color:var(--ink);line-height:1.1}
-.scales .mag sup{font-size:.6em}
-.scales .lbl{font-family:var(--ui);font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.45}
-
-/* Research: theme rows (text + figure) */
-.theme{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:110px}
-.theme:last-child{margin-bottom:0}
-.theme:nth-child(even) .media{order:-1}       /* alternate sides */
-.theme h3{font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:16px}
-.theme .now{font-family:var(--ui);font-size:.8rem;color:var(--accent);font-weight:500;margin-bottom:10px;display:block}
-.theme p{margin-bottom:18px}
-.theme .now.phd{color:var(--muted)}
-.theme .topics{margin:4px 0 18px}
-.theme .topics ul{list-style:none;font-size:.95rem;color:var(--body)}
-.theme .topics li{position:relative;padding:2px 0 2px 16px}
-.theme .topics li::before{content:"";position:absolute;left:2px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
-.theme .topics span,.theme .papers span{font-family:var(--ui);font-size:.78rem;font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
-.theme .papers{font-size:.95rem;color:var(--muted)}
-.theme .papers span{font-family:var(--ui);font-size:.78rem;font-weight:500;color:var(--ink);display:block;margin-bottom:4px}
-.theme .papers ul{list-style:none}
-.theme .papers li{padding:3px 0}
-
-.media{margin:0}
-.media .frame{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--shadow)}
-.media .frame > img,.media .frame > video{width:100%;height:100%;object-fit:cover}
-.media .frame.contain > img,.media .frame.contain > video{object-fit:contain}   /* add class "contain" to show the whole image */
-.media .placeholder{
-  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;
-  font-family:var(--ui);font-size:.85rem;color:var(--muted);
-  background:repeating-linear-gradient(135deg,rgba(10,127,161,.035) 0 12px,transparent 12px 24px),linear-gradient(160deg,#eefafd,#f6f4ff);
-  border:1.5px dashed rgba(10,127,161,.3);border-radius:18px;
-}
-.media .placeholder svg{width:30px;height:30px;color:var(--accent);opacity:.7}
-.media figcaption{font-size:.88rem;font-style:italic;color:var(--muted);margin-top:12px;line-height:1.5}
-
-.methods{margin-top:100px;padding-top:34px;border-top:1px solid var(--line);max-width:70ch}
-.methods h3{font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:16px}
-.methods p+p{margin-top:1em}
-
-/* Publications */
-.filters{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:34px;font-family:var(--ui);font-size:.88rem}
-.filters button{background:none;border:0;cursor:pointer;color:var(--muted);font:inherit;padding:4px 0;border-bottom:1.5px solid transparent}
-.filters button:hover{color:var(--ink)}
-.filters button.on{color:var(--ink);border-color:var(--accent)}
-.pub-year{display:grid;grid-template-columns:90px 1fr;gap:20px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:26px}
-.pub-year > h3{font-size:1.9rem;color:var(--muted)}
-.pubs{list-style:none;display:grid;gap:22px}
-.pub-title{font-weight:600;color:var(--ink);line-height:1.45}
-.pub-authors{font-size:.95rem;color:var(--muted);margin-top:2px}
-.pub-authors b{color:var(--ink);font-weight:600}
-.pub-meta{font-size:.95rem;margin-top:2px}
-.pub-meta i{color:var(--body)}
-.pub-meta .note{font-family:var(--ui);font-size:.72rem;font-weight:500;color:#8a5c12;background:#fbf1dc;padding:2px 8px;border-radius:6px;margin-left:6px;white-space:nowrap}
-.pub-more{margin-top:34px;font-size:.98rem}
-
-/* News */
-.news{list-style:none;border-top:1px solid var(--line);max-width:820px}
-.news li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.news .d{font-family:var(--ui);font-size:.85rem;color:var(--muted);padding-top:3px}
-.press{margin-bottom:40px;max-width:820px;padding:28px 32px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
-.press .tag{font-family:var(--ui);font-size:.75rem;font-weight:600;color:#8a5c12;background:#fbf1dc;padding:6px 10px;border-radius:8px;white-space:nowrap}
-.press p{font-size:1.02rem}
-.press a.title{font-family:var(--head);font-size:1.5rem;line-height:1.25;color:var(--ink);border:0;display:block;margin-bottom:4px}
-.press a.title:hover{color:var(--accent)}
-
-/* Thesis */
-.thesis{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:center;max-width:900px}
-.thesis-cover{display:block;border:0;border-radius:6px;overflow:hidden;
-  box-shadow:0 0 0 1px var(--line),0 26px 50px -24px rgba(20,90,130,.55);
-  transform:rotate(-2deg);transition:transform .35s ease,box-shadow .35s ease}
-.thesis-cover:hover{transform:rotate(0) translateY(-4px);box-shadow:0 0 0 1px var(--line),0 34px 60px -24px rgba(20,90,130,.6)}
-.thesis-cover img{width:100%;height:auto}
-.thesis .more{font-family:var(--ui);font-size:.95rem;font-weight:500;display:inline-block;margin-top:18px}
-.thesis .title{font-family:var(--head);font-size:clamp(1.7rem,3vw,2.3rem);color:var(--ink);line-height:1.2;font-style:italic}
-.thesis .where{font-family:var(--ui);font-size:.88rem;color:var(--muted);margin:10px 0 22px}
-.thesis blockquote{border-left:2px solid var(--accent);padding-left:18px;font-style:italic;margin-bottom:20px}
-
-/* Contact */
-.contact{max-width:760px}
-.contact .mail-line{margin:18px 0 14px;font-family:var(--ui);font-size:.9rem;color:var(--muted)}
-.contact .mail{font-family:var(--head);font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--ink);border-bottom:1px solid var(--line);margin-left:6px}
-.contact .mail:hover{color:var(--accent);border-color:var(--accent)}
-.contact address{font-style:normal;color:var(--muted);font-size:.98rem;margin-bottom:18px}
-.contact .elsewhere{font-size:.98rem}
-
-footer{padding:50px 0 60px;font-family:var(--ui);font-size:.8rem;color:var(--muted)}
-footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:24px}
-
-/* body paragraphs fill the full width (justified); hyphenation avoids big gaps between words */
-.about-body p,.intro,.span-note,.theme p,.methods,.thesis p:not(.title):not(.where),.contact > p:not(.mail-line){
-  text-align:justify;hyphens:auto;-webkit-hyphens:auto;
-}
-
-/* gentle fade-in while scrolling */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.scroll-down .ring{animation:none}}
-
-/* ---------- tablets & phones ---------- */
-@media (max-width: 900px){
-  .about-body{grid-template-columns:1fr;gap:36px}
-  .theme{grid-template-columns:1fr;gap:28px;margin-bottom:80px}
-  .theme .media,.theme:nth-child(even) .media{order:-1}   /* figure on top on small screens */
-  .scales{grid-template-columns:repeat(2,1fr)}
-  .directions{grid-template-columns:1fr}
-  .thesis{grid-template-columns:1fr;gap:30px}
-  .thesis-cover{max-width:200px}
-  .scales > div{border-left:0;padding-left:0;border-bottom:1px solid var(--line)}
-  .scales > div:last-child{border-bottom:0}
-  .hero .container{justify-content:center}
-}
-@media (max-width: 900px){
-  .nav{padding:0 18px;height:68px}
-  .nav .brand{font-size:1.4rem;gap:10px}
-  .nav .brand svg{width:34px;height:34px}
-  .nav-toggle{display:grid}
-  .nav ul{
-    position:absolute;top:calc(100% + 8px);left:14px;right:14px;flex-direction:column;gap:6px;padding:10px;
-    background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--shadow);
-    opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .2s,transform .2s;
-  }
-  .nav ul.open{opacity:1;pointer-events:auto;transform:none}
-  .nav ul a{padding:13px 16px}
-}
-@media (max-width: 600px){
-  body{font-size:17px}
-  .container{padding:0 18px}
-  section{padding:80px 0}
-  .card{padding:30px 22px 24px}
-  .avatar{width:150px;height:150px}
-  .card h1{font-size:2.3rem}
-  .socials{gap:10px}
-  .socials a{width:48px;height:48px}
-  .socials svg{width:20px;height:20px}
-  .pub-year,.news li{grid-template-columns:1fr;gap:4px}
-  .press{grid-template-columns:1fr;padding:24px 22px;gap:12px}
-  .press .tag{justify-self:start}
-  .scales{grid-template-columns:1fr}
-  .bg-caption{display:none}
-}
-</style>
+<!-- All colours, fonts and layout for every page live in style.css -->
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="ambient" aria-hidden="true"><span></span><span></span></div>
 
-<!-- ================= NAVIGATION ================= -->
+<!-- ================= NAVIGATION (same on every page; the current page is highlighted) ================= -->
 <nav class="nav" id="nav">
-  <a href="#home" class="brand" aria-label="Fluids across scales — back to top">
+  <a href="index.html" class="brand" aria-label="Fluids across scales — home">
     <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a9cc4"/><stop offset="1" stop-color="#6a5ae0"/></linearGradient></defs><path d="M25.28,24.88 L25.25,25.00 L25.21,25.13 L25.16,25.26 L25.09,25.38 L25.02,25.51 L24.93,25.63 L24.83,25.74 L24.71,25.85 L24.59,25.95 L24.45,26.05 L24.31,26.13 L24.15,26.21 L23.98,26.27 L23.81,26.32 L23.62,26.36 L23.43,26.38 L23.24,26.39 L23.03,26.38 L22.83,26.36 L22.63,26.32 L22.42,26.26 L22.22,26.18 L22.01,26.08 L21.82,25.97 L21.62,25.84 L21.44,25.69 L21.26,25.52 L21.10,25.34 L20.95,25.14 L20.81,24.93 L20.68,24.70 L20.58,24.45 L20.49,24.20 L20.42,23.93 L20.37,23.66 L20.34,23.37 L20.33,23.08 L20.35,22.79 L20.39,22.49 L20.46,22.20 L20.54,21.90 L20.66,21.61 L20.80,21.32 L20.96,21.04 L21.15,20.77 L21.36,20.51 L21.59,20.26 L21.85,20.03 L22.12,19.82 L22.42,19.62 L22.73,19.45 L23.07,19.30 L23.41,19.18 L23.78,19.08 L24.15,19.00 L24.53,18.96 L24.92,18.95 L25.32,18.96 L25.72,19.01 L26.11,19.09 L26.51,19.20 L26.90,19.34 L27.29,19.52 L27.66,19.72 L28.02,19.96 L28.37,20.23 L28.70,20.52 L29.00,20.85 L29.29,21.20 L29.55,21.58 L29.79,21.98 L29.99,22.40 L30.16,22.84 L30.31,23.30 L30.41,23.78 L30.48,24.26 L30.52,24.76 L30.51,25.26 L30.47,25.77 L30.39,26.27 L30.26,26.78 L30.10,27.27 L29.90,27.76 L29.66,28.24 L29.38,28.70 L29.06,29.15 L28.71,29.57 L28.32,29.97 L27.90,30.34 L27.44,30.68 L26.96,30.99 L26.45,31.26 L25.91,31.50 L25.36,31.69 L24.78,31.85 L24.19,31.96 L23.59,32.03 L22.97,32.05 L22.36,32.02 L21.74,31.95 L21.12,31.82 L20.51,31.65 L19.91,31.43 L19.32,31.17 L18.74,30.86 L18.19,30.50 L17.67,30.10 L17.17,29.65 L16.70,29.16 L16.27,28.64 L15.87,28.08 L15.52,27.48 L15.21,26.86 L14.94,26.21 L14.72,25.53 L14.56,24.84 L14.45,24.13 L14.39,23.40 L14.38,22.67 L14.44,21.93 L14.54,21.20 L14.71,20.47 L14.93,19.74 L15.21,19.04 L15.54,18.35 L15.93,17.68 L16.37,17.04 L16.87,16.43 L17.41,15.85 L17.99,15.31 L18.63,14.82 L19.30,14.37 L20.01,13.97 L20.75,13.62 L21.52,13.33 L22.32,13.10 L23.14,12.92 L23.97,12.81 L24.82,12.76 L25.68,12.78 L26.53,12.86 L27.39,13.01 L28.23,13.22 L29.07,13.50 L29.88,13.84 L30.68,14.25 L31.44,14.71 L32.17,15.24 L32.87,15.83 L33.52,16.47 L34.13,17.16 L34.68,17.90 L35.18,18.69 L35.62,19.52 L36.00,20.38 L36.32,21.28 L36.57,22.20 L36.75,23.15 L36.86,24.11 L36.89,25.08 L36.85,26.06 L36.74,27.04 L36.55,28.02 L36.29,28.98 L35.95,29.93 L35.54,30.85 L35.06,31.75 L34.51,32.61 L33.89,33.43 L33.21,34.21 L32.46,34.94 L31.66,35.61 L30.80,36.22 L29.90,36.77 L28.95,37.26 L27.96,37.67 L26.94,38.01 L25.89,38.27 L24.81,38.46 L23.72,38.56 L22.62,38.58 L21.51,38.51 L20.41,38.36 L19.31,38.13 L18.23,37.81 L17.17,37.41 L16.14,36.93 L15.14,36.37 L14.18,35.73 L13.27,35.02 L12.41,34.23 L11.60,33.38 L10.86,32.47 L10.19,31.49 L9.59,30.47 L9.07,29.39 L8.62,28.28 L8.27,27.12 L7.99,25.94 L7.81,24.73 L7.72,23.51 L7.72,22.28 L7.81,21.04 L8.00,19.81 L8.28,18.59 L8.66,17.39 L9.12,16.22 L9.68,15.08 L10.32,13.98 L11.05,12.92 L11.87,11.92 L12.75,10.98 L13.72,10.10 L14.75,9.29 L15.84,8.57 L16.99,7.92 L18.19,7.36 L19.44,6.89 L20.72,6.51 L22.04,6.23 L23.38,6.05 L24.74,5.97 L26.10,5.99 L27.47,6.12 L28.82,6.35 L30.17,6.68 L31.49,7.12 L32.78,7.65 L34.03,8.29 L35.23,9.02 L36.38,9.84 L37.47,10.76 L38.50,11.75 L39.44,12.83 L40.31,13.98 L41.10,15.19 L41.79,16.47 L42.39,17.81 L42.88,19.19 L43.28,20.61 L43.56,22.06 L43.74,23.53 L43.80,25.02 L43.75,26.52 L43.59,28.02 L43.32,29.50 L42.93,30.97 L42.43,32.41 L41.82,33.81 L41.10,35.17 L40.28,36.48 L39.36,37.73 L38.34,38.91 L37.23,40.01 L36.04,41.03 L34.77,41.96 L33.43,42.80 L32.02,43.53 L30.55,44.16" fill="none" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="url(#logoGrad)"/></svg>
     <span>Fluids across scales</span>
   </a>
@@ -351,16 +34,16 @@ footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
   <ul id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#news">News</a></li>
-    <li><a href="#thesis">Thesis</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="thesis.html">Thesis</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a class="cv" href="CV_Sanjay_Shukla.pdf" target="_blank" rel="noopener">CV</a></li>   <!-- the CV opens in a new tab -->
   </ul>
 </nav>
 
-<!-- ================= HERO: animation + name card ================= -->
+<!-- ================= HERO: photo, details and simulation movies ================= -->
 <header class="hero" id="home">
 
   <!-- Background animation. Keep hero.mp4, hero-poster.jpg and hero.gif next to this file. -->
@@ -372,7 +55,7 @@ footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   </div>
 
   <div class="container">
-    <div class="card glass">
+    <div class="card">
       <div class="avatar"><img src="profile.jpeg" alt="Sanjay Shukla"></div>
       <h1>Sanjay Shukla, PhD</h1>
       <p class="role">Postdoctoral researcher</p>
@@ -393,6 +76,19 @@ footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       </div>
     </div>
 
+    <!-- Simulation movie, blended into the background. Change the video, caption or link here. -->
+    <!-- Two movies that slide in turn. Each slide has its own caption (data-cap) and link (data-link). -->
+    <a class="sim" href="research.html#theme-1" data-active="0">
+      <span class="stage"><span class="slides">
+        <span class="slide" data-link="research.html#theme-1" data-cap="A tangle of quantised vortices in superfluid helium">
+          <video src="hero_vortex.mp4" poster="hero_vortex_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></span>
+        <span class="slide dmh" data-link="research.html#theme-3" data-cap="A giant matter wave in the dark-matter halo of our galaxy">
+          <video src="hero_halo.mp4" poster="hero_halo_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></span>
+      </span></span>
+      <span class="cap"><b>From my simulations</b><span class="cap-text">A tangle of quantised vortices in superfluid helium</span></span>
+      <span class="dots" aria-hidden="true"><i></i><i></i></span>
+    </a>
+
     <a class="scroll-down" href="#about" aria-label="Scroll down to About me">
       <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       Scroll
@@ -406,7 +102,6 @@ footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 
 <main>
 
-<!-- ================= ABOUT ================= -->
 <section id="about">
   <div class="container">
     <h2 class="reveal">About me</h2>
@@ -440,256 +135,58 @@ footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 
       <ul class="facts reveal">
         <li><span class="when">Current position</span><b>Postdoctoral Researcher</b><br>Eindhoven University of Technology, The Netherlands</li>
-        <li><span class="when">Education</span><b>PhD in Physics, 2024</b><br>Indian Institute of Science, Bangalore, India</li>
+        <li><span class="when">Education</span><b>PhD in Physics, 2024</b><br>Indian Institute of Science, Bangalore, India<br><a class="cv-link" href="thesis.html">About my PhD thesis →</a></li>
         <!-- Add earlier degrees here, e.g.
         <li><span class="when">Education</span><b>M.Sc. Physics, 20XX</b><br>University name</li>
         -->
         <li><span class="when">Research interests</span>Turbulence and nonlinear dynamics · Quantum and classical fluids · Vortices and instabilities · Multiphase flows · Astrophysical superfluids</li>
+        <li><span class="when">Curriculum vitae</span><a class="cv-link" href="CV_Sanjay_Shukla.pdf" target="_blank" rel="noopener">Download my CV (PDF) ↓</a></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ================= RESEARCH ================= -->
-<section id="research">
+<!-- ================= FEATURED RESEARCH (full details are on research.html) ================= -->
+<section id="featured">
   <div class="container">
-    <h2 class="reveal">Research</h2>
-    <p class="tagline reveal">Vortices, turbulence, and nonlinear dynamics in quantum and classical fluids</p>
-    <div class="intro reveal">
-      <p>
-        My research explores the dynamics of complex fluid systems across a wide range of physical scales, from quantum
-        fluids at ultralow temperatures to classical multiphase flows and astrophysical condensates.
-      </p>
-      <p>
-        I am particularly interested in how vortices, instabilities, and nonlinear interactions govern the evolution and
-        statistical properties of these systems. Using theoretical models, numerical simulations, and statistical analysis,
-        I investigate the physical mechanisms underlying turbulent and nonequilibrium phenomena.
-      </p>
-    </div>
+    <h2 class="reveal">Featured research</h2>
+    <p class="intro reveal">Two highlights, one from my current work and one from my PhD.
+      All four research directions are described on the <a href="research.html">Research page</a>.</p>
 
-    <h3 class="subhead reveal">Research directions</h3>
-    <ol class="directions reveal">   <!-- each item jumps to its section below -->
-      <li><a href="#theme-4"><span class="n">1</span>Multiphase flows and complex fluid turbulence</a></li>
-      <li><a href="#theme-1"><span class="n">2</span>Quantum turbulence and superfluid dynamics</a></li>
-      <li><a href="#theme-2"><span class="n">3</span>Astrophysical superfluids: neutron stars and magnetars</a></li>
-      <li><a href="#theme-3"><span class="n">4</span>Self-gravitating condensates and dark matter</a></li>
-    </ol>
-
-    <p class="span-note reveal">
-      My research spans an extraordinary range of physical scales, from quantised vortex cores in superfluid helium to the
-      large-scale structure of dark-matter condensates. Despite the differences in these physical systems, vortices,
-      nonlinear interactions, and collective dynamics provide recurring themes throughout my work.
-    </p>
-
-    <div class="scales reveal">
-      <div><div class="mag">10<sup>−9</sup> m</div><div class="lbl">Quantum vortex cores in helium</div></div>
-      <div><div class="mag">10<sup>−6</sup> m</div><div class="lbl">Nanowires that trap single vortices</div></div>
-      <div><div class="mag">10<sup>−3</sup> m</div><div class="lbl">Droplets and liquid ligaments</div></div>
-      <div><div class="mag">10<sup>4</sup> m</div><div class="lbl">Neutron stars</div></div>
-      <div><div class="mag">10<sup>20</sup> m</div><div class="lbl">Dark-matter haloes</div></div>
-    </div>
-
-    <!--
-      HOW TO ADD A FIGURE OR MOVIE TO A THEME
-      1. Make a folder called "figures" next to index.html and put your file in it.
-      2. In the theme below, delete the whole <div class="placeholder">...</div>
-      3. Put ONE of these in its place:
-           <img src="figures/my-figure.png" alt="Short description">
-           <video src="figures/my-movie.mp4" autoplay muted loop playsinline></video>
-      4. Edit the <figcaption> text underneath.
-      Tip: if the picture gets cropped, change  class="frame"  to  class="frame contain"
-    -->
-
-    <div class="themes">
-
-      <!-- Theme: current postdoc work (shown first) -->
-      <article class="theme reveal" id="theme-4">
-        <div>
-          <span class="now">Current research · TU Eindhoven</span>
-          <h3>Multiphase flows and complex fluid turbulence</h3>
-          <p>
-            My current research at Eindhoven University of Technology focuses on the dynamics of complex fluids and multiphase turbulent flows. These systems involve interacting fluid interfaces, droplets, particles, and nonlinear flow structures, giving rise to a wide range of dynamical phenomena.
-          </p>
-          <p>
-            Working with Federico Toschi, I investigate problems such as liquid ligament breakup in the presence of solid particles, droplet dynamics, emulsions in turbulent flows, and the influence of odd viscosity on turbulent transport and energy transfer.
-          </p>
-          <p>
-            A central goal is to understand how interfacial dynamics, particle–fluid interactions, and non-dissipative transport mechanisms modify the behaviour of complex fluid systems.
-          </p>
-          <div class="topics">
-            <span>Research topics</span>
-            <ul>
-              <li>Droplet dynamics and breakup</li>
-              <li>Liquid ligament instability and pinch-off</li>
-              <li>Particle–fluid interactions</li>
-              <li>Emulsions and multiphase turbulence</li>
-              <li>Odd viscosity and nonlinear fluid dynamics</li>
-            </ul>
-          </div>
-          <div class="papers">
-            <span>Related publications</span>
-            <ul>
-              <li><a href="https://arxiv.org/abs/2605.19774" target="_blank" rel="noopener">Self-similar breakup of a liquid ligament with a solid particle</a> — arXiv (2026)</li>
-            </ul>
-          </div>
-        </div>
-        <figure class="media">
-          <div class="frame">
-              <video src="lig.mov" autoplay muted loop playsinline></video>
-          </div>
-          <figcaption>Numerical investigation of liquid ligament breakup in the presence of a solid particle, highlighting the complex interfacial dynamics and self-similar behaviour during pinch-off.</figcaption>
-        </figure>
+    <div class="featured">
+      <article class="feat reveal">
+        <a class="feat-media" href="research.html#theme-4" aria-label="Read more about multiphase flows">
+          <img src="lig.jpeg" alt="Liquid ligament breaking up around a solid particle">
+        </a>
+        <span class="now">Current research · TU Eindhoven</span>
+        <h3>Multiphase flows and complex fluid turbulence</h3>
+        <p>My current research focuses on the dynamics of complex fluids and multiphase turbulent flows: liquid ligament
+          breakup in the presence of solid particles, droplet dynamics, emulsions, and the influence of odd viscosity on
+          turbulent transport.</p>
+        <a class="more" href="research.html#theme-4">Read more →</a>
       </article>
 
-      <!-- PhD work. To hide the small grey label above a theme, delete its <span class="now phd">…</span> line -->
-      <article class="theme reveal" id="theme-1">
-        <div>
-          <span class="now phd">PhD research · IISc Bangalore</span>
-          <h3>Quantum turbulence and superfluid dynamics</h3>
-          <p>
-            At temperatures below approximately 2&nbsp;K, liquid helium enters the superfluid state, where its rotation is carried by quantised vortices. The resulting quantum turbulence exhibits a rich interplay between discrete vortex structures and large-scale turbulent motion.
-          </p>
-          <p>
-            My research investigates the statistical properties and dynamics of quantum turbulence using the two-fluid Hall–<wbr>Vinen–<wbr>Bekharevich–<wbr>Khalatnikov (HVBK) model and the Gross–Pitaevskii equation. I have studied particle transport in superfluid coflow and counterflow, the statistical properties of turbulent vortex tangles, and the capture and release of individual quantum vortices by vibrating nanowires.
-          </p>
-          <div class="topics">
-            <span>Research topics</span>
-            <ul>
-              <li>Statistical properties of quantum turbulence</li>
-              <li>Particle transport in superfluid turbulence</li>
-              <li>Quantised vortex dynamics and trapping</li>
-              <li>Numerical modelling of superfluid systems</li>
-            </ul>
-          </div>
-          <div class="papers">
-            <span>Related publications</span>
-            <ul>
-              <li><a href="https://arxiv.org/abs/1905.01507" target="_blank" rel="noopener">Statistical properties of superfluid turbulence in ⁴He</a> — Physical Review E (2023)</li>
-              <li><a href="https://arxiv.org/abs/2110.09801" target="_blank" rel="noopener">Inertial particles in superfluid turbulence</a> — Physics of Fluids (2023)</li>
-              <li><a href="https://arxiv.org/abs/2410.06650" target="_blank" rel="noopener">Capture and release of quantum vortices</a> — Physical Review B (2025)</li>
-            </ul>
-          </div>
-        </div>
-        <figure class="media">
-          <div class="frame">
-             <video src="vortex_tangle.mp4" autoplay muted loop playsinline></video> 
-          </div>
-          <figcaption>A turbulent tangle of quantised vortices</figcaption>
-        </figure>
+      <article class="feat reveal">
+        <a class="feat-media" href="research.html#theme-1" aria-label="Read more about quantum turbulence">
+          <video src="vortex_tangle_web.mp4" poster="vortex_tangle_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+        </a>
+        <span class="now phd">PhD research · IISc Bangalore</span>
+        <h3>Quantum turbulence and superfluid dynamics</h3>
+        <p>Below about 2&nbsp;K, liquid helium becomes a superfluid whose rotation is carried by quantised vortices. Using
+          the HVBK model and the Gross–Pitaevskii equation, I study the statistics of quantum turbulence, particle transport
+          in superfluid flows, and how vibrating nanowires capture single vortices.</p>
+        <a class="more" href="research.html#theme-1">Read more →</a>
       </article>
-
-      <article class="theme reveal" id="theme-2">
-        <div>
-          <span class="now phd">PhD research · IISc Bangalore</span>
-          <h3>Astrophysical superfluids: neutron stars and magnetars</h3>
-          <p>
-            Neutron stars provide a fascinating setting in which quantum fluids and superconducting matter operate under extreme conditions. Their interiors are believed to contain neutron superfluids and proton superconductors, where the interactions between quantised vortices and magnetic flux tubes can influence stellar rotation and magnetic-field evolution.
-          </p>
-          <p>
-            My research investigates the dynamics of these astrophysical superfluids, with particular emphasis on pulsar glitches and magnetar evolution. Using Gross–Pitaevskii–Poisson-based models, I have explored how vortex–flux-tube interactions can produce sudden changes in stellar rotation. My ongoing work extends these ideas to magnetars, investigating their magnetic-field evolution and possible gravitational-wave signatures.
-          </p>
-          <div class="topics">
-            <span>Research topics</span>
-            <ul>
-              <li>Neutron-star superfluidity</li>
-              <li>Quantised vortices and magnetic flux tubes</li>
-              <li>Pulsar glitches</li>
-              <li>Magnetar dynamics and magnetic-field evolution</li>
-              <li>Gravitational-wave signatures of astrophysical superfluids</li>
-            </ul>
-          </div>
-          <div class="papers">
-            <span>Related publications</span>
-            <ul>
-              <li><a href="https://arxiv.org/abs/2405.12127" target="_blank" rel="noopener">A minimal model for pulsar glitches</a> — Physical Review D (2024)</li>
-              <li><a href="https://arxiv.org/abs/2503.12064" target="_blank" rel="noopener">Dynamics of superfluid–superconducting magnetars</a> — arXiv (2025)</li>
-            </ul>
-          </div>
-        </div>
-        <figure class="media">
-          <div class="frame">
-              <img src="neutron_star.jpeg" alt="Vortices in a neutron star">
-          </div>
-          <figcaption>Schematic illustration of quantised vortices and magnetic flux tubes in the interior of a neutron star. The interactions between these structures can influence stellar rotation and trigger pulsar glitches.</figcaption>
-        </figure>
-      </article>
-
-      <article class="theme reveal" id="theme-3">
-        <div>
-          <span class="now phd">PhD research · IISc Bangalore</span>
-          <h3>Self-gravitating condensates and dark matter</h3>
-          <p>
-            Ultralight bosonic dark matter provides an intriguing connection between quantum mechanics and cosmology. In these models, dark matter can be described as a large-scale self-gravitating Bose–Einstein condensate, whose dynamics are governed by the interplay between quantum pressure, gravity, and nonlinear interactions.
-          </p>
-          <p>
-            My research investigates the dynamics of these self-gravitating condensates using the Gross–Pitaevskii–Poisson framework. Through large-scale three-dimensional numerical simulations, I have studied gravitational collapse, phase transitions, the effects of temperature, and the emergence of turbulence and large-scale structures in bosonic and axionic condensates.
-          </p>
-          <div class="topics">
-            <span>Research topics</span>
-            <ul>
-              <li>Gross–Pitaevskii–Poisson dynamics</li>
-              <li>Self-gravitating Bose–Einstein condensates</li>
-              <li>Gravitational collapse and phase transitions</li>
-              <li>Turbulence and large-scale structures</li>
-              <li>Ultralight bosonic and axionic dark matter</li>
-            </ul>
-          </div>
-          <div class="papers">
-            <span>Related publications</span>
-            <ul>
-              <li><a href="https://arxiv.org/abs/2311.01769" target="_blank" rel="noopener">Phase transitions in collapsed axionic condensates</a> — Physical Review D (2024)</li>
-              <li><a href="https://arxiv.org/abs/2502.20006" target="_blank" rel="noopener">Turbulence and large-scale structures in self-gravitating superfluids</a> — Physical Review Fluids (2025)</li>
-              <li>Self-gravitating superfluids: the Gross–Pitaevskii–Poisson framework — Philosophical Transactions of the Royal Society A (2026)</li>
-              <li><a href="https://doi.org/10.1103/PhysRevD.113.123516" target="_blank" rel="noopener">Vortex retention in bosonic and axionic condensates</a> — Physical Review D (2026)</li>
-            </ul>
-          </div>
-        </div>
-        <figure class="media">
-          <div class="frame">
-              <video src="DMH_wave.mp4" autoplay muted loop playsinline aria-label="A giant matter wave oscillating across the dark-matter halo around the Milky Way"></video>
-          </div>
-          <figcaption>Numerical simulation of a self-gravitating condensate, illustrating the formation and evolution of large-scale structures under the combined influence of quantum dynamics and gravity.</figcaption>
-        </figure>
-      </article>
-
-    </div>
-
-    <div class="methods reveal">
-      <h3>How I work</h3>
-      <p>
-        My research combines theoretical modelling, numerical simulations, and statistical analysis to investigate
-        nonlinear fluid phenomena.
-      </p>
-      <p>
-        I develop and implement numerical models for different physical systems, using methods ranging from spectral
-        simulations of quantum fluids to direct numerical simulations of classical multiphase flows. These simulations
-        are performed using parallel computing techniques, including MPI and OpenMP, and run on high-performance
-        computing clusters.
-      </p>
-      <p>
-        I am particularly interested in connecting the microscopic dynamics of individual structures, such as vortices,
-        droplets, and interfaces, to the macroscopic statistical behaviour of complex fluid systems.
-      </p>
     </div>
   </div>
 </section>
 
-<!-- ================= PUBLICATIONS (edit the list in the script at the bottom) ================= -->
-<section id="publications">
+<!-- ================= RECENT PUBLICATIONS (the 3 newest from the list in site.js) ================= -->
+<section id="recent">
   <div class="container">
-    <h2 class="reveal">Publications</h2>
-
-    <div class="filters reveal" id="pubFilters">
-      <button class="on" data-filter="all">All</button>
-      <button data-filter="quantum">Superfluid helium</button>
-      <button data-filter="neutron">Neutron stars</button>
-      <button data-filter="gravity">Self-gravitating condensates</button>
-      <button data-filter="multiphase">Multiphase flows</button>
-    </div>
-
-    <div id="pubContainer"></div>
-
-    <p class="pub-more">The most up-to-date list is on <a href="https://scholar.google.com/citations?user=sfmY9f4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    <h2 class="reveal">Recent publications</h2>
+    <div id="pubContainer" data-limit="3"></div>
+    <p class="pub-more"><a class="more" href="publications.html">All publications →</a></p>
   </div>
 </section>
 
@@ -718,27 +215,6 @@ footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   </div>
 </section>
 
-<!-- ================= THESIS ================= -->
-<section id="thesis">
-  <div class="container">
-    <h2 class="reveal">PhD thesis</h2>
-    <div class="thesis reveal">
-      <!-- Cover image: put your cover in the website folder as thesis_cover.jpg (or change the file name below).
-           Both the cover and the link open thesis.html in a new tab. -->
-      <a class="thesis-cover" href="thesis.html" target="_blank" rel="noopener" aria-label="Open my PhD thesis page">
-        <img src="thesis_cover.jpeg" alt="Cover of my PhD thesis">
-      </a>
-      <div>
-        <p class="title">Studies of Models of Superfluids from Nanometres to Astrophysical Scales</p>
-        <p class="where">Indian Institute of Science, Bangalore · 2024</p>
-        <p>The work combined theoretical modelling and numerical simulations to investigate the dynamics, stability, and
-          statistical properties of these systems.</p>
-        <a class="more" href="thesis.html" target="_blank" rel="noopener">Read my PhD thesis →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="container"><div class="contact reveal">
@@ -762,128 +238,10 @@ footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 <footer>
   <div class="container"><div class="foot">
     <span>© 2026 Sanjay Shukla</span>
-    <span>Last updated October 2026</span>   <!-- change this when you update the page -->
+    <span>Last updated November 2026</span>   <!-- change this when you update the page -->
   </div></div>
 </footer>
 
-<script>
-/* =========================================================
-   PUBLICATIONS — EDIT HERE
-   theme: "quantum" | "neutron" | "gravity" | "multiphase"
-   Leave arxiv / doi as "" if not available.
-   note: optional short label, e.g. "Preprint" or "In New Scientist".
-   ========================================================= */
-const ME = "S. Shukla";   // your name in author lists (shown in bold)
-
-const PUBLICATIONS = [
-  { year: 2026, theme: "multiphase", note: "Preprint",
-    title: "Self-similar breakup of a liquid ligament with a solid particle",
-    authors: "S. Shukla, F. Toschi",
-    venue: "arXiv preprint", arxiv: "2605.19774", doi: "" },
-
-  { year: 2026, theme: "gravity",
-    title: "Vortex retention mediated turbulent transitions in self-gravitating bosonic and axionic condensates",
-    authors: "A. Sivakumar, S. Shukla, R. Pandit, P. K. Mishra, P. Muruganandam",
-    venue: "Physical Review D 113, 123516", arxiv: "", doi: "10.1103/PhysRevD.113.123516" },
-
-  { year: 2026, theme: "gravity",
-    title: "Self-gravitating superfluids: the Gross–Pitaevskii–Poisson framework",
-    authors: "S. Shukla, M. E. Brachet, R. Pandit",
-    venue: "Philosophical Transactions of the Royal Society A", arxiv: "", doi: "" },
-
-  { year: 2025, theme: "gravity",
-    title: "Turbulence and large-scale structures in self-gravitating superfluids",
-    authors: "S. Shukla",
-    venue: "Physical Review Fluids 10, 114601", arxiv: "2502.20006", doi: "10.1103/PhysRevFluids.10.114601" },
-
-  { year: 2025, theme: "neutron", note: "Preprint",
-    title: "Dynamics of superfluid-superconducting magnetars: magnetic field evolution and gravitational waves",
-    authors: "S. Shukla, R. Pandit",
-    venue: "arXiv preprint", arxiv: "2503.12064", doi: "" },
-
-  { year: 2025, theme: "quantum",
-    title: "Capture and release of quantum vortices using mechanical devices in low-temperature superfluids",
-    authors: "S. Shukla, G. Krstulovic, R. Pandit",
-    venue: "Physical Review B 111, L100504", arxiv: "2410.06650", doi: "10.1103/PhysRevB.111.L100504" },
-
-  { year: 2024, theme: "neutron", note: "In New Scientist",
-    title: "Neutron-superfluid vortices and proton-superconductor flux tubes: development of a minimal model for pulsar glitches",
-    authors: "S. Shukla, M. E. Brachet, R. Pandit",
-    venue: "Physical Review D 110, 083002", arxiv: "2405.12127", doi: "10.1103/PhysRevD.110.083002" },
-
-  { year: 2024, theme: "gravity",
-    title: "Gravity- and temperature-driven phase transitions in a model for collapsed axionic condensates",
-    authors: "S. Shukla, A. K. Verma, M. E. Brachet, R. Pandit",
-    venue: "Physical Review D 109, 063009", arxiv: "2311.01769", doi: "10.1103/PhysRevD.109.063009" },
-
-  { year: 2023, theme: "quantum",
-    title: "Statistical properties of superfluid turbulence in ⁴He from the Hall–Vinen–Bekharevich–Khalatnikov model",
-    authors: "A. K. Verma, S. Shukla, V. Shukla, A. Basu, R. Pandit",
-    venue: "Physical Review E 108, 045103", arxiv: "1905.01507", doi: "10.1103/PhysRevE.108.045103" },
-
-  { year: 2023, theme: "quantum",
-    title: "Inertial particles in superfluid turbulence: coflow and counterflow",
-    authors: "S. Shukla, A. K. Verma, V. Shukla, A. Bhatnagar, R. Pandit",
-    venue: "Physics of Fluids 35 (1)", arxiv: "2110.09801", doi: "" },
-];
-
-/* ---------- draw the publication list ---------- */
-(function(){
-  const box = document.getElementById("pubContainer");
-  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-  function render(filter){
-    const list = PUBLICATIONS.filter(p => filter === "all" || p.theme === filter);
-    const years = [...new Set(list.map(p => p.year))].sort((a,b) => b - a);
-    box.innerHTML = years.map(y => `
-      <div class="pub-year">
-        <h3>${y}</h3>
-        <ol class="pubs">
-          ${list.filter(p => p.year === y).map(p => {
-            const links = [];
-            if (p.doi)   links.push(`<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">journal</a>`);
-            if (p.arxiv) links.push(`<a href="https://arxiv.org/abs/${p.arxiv}" target="_blank" rel="noopener">arXiv</a>`);
-            return `
-              <li>
-                <div class="pub-title">${esc(p.title)}</div>
-                <div class="pub-authors">${esc(p.authors).replace(ME, `<b>${ME}</b>`)}</div>
-                <div class="pub-meta"><i>${esc(p.venue)}</i>${links.length ? " · " + links.join(" · ") : ""}${p.note ? `<span class="note">${esc(p.note)}</span>` : ""}</div>
-              </li>`;
-          }).join("")}
-        </ol>
-      </div>`).join("");
-  }
-  render("all");
-
-  document.getElementById("pubFilters").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    document.querySelectorAll("#pubFilters button").forEach(x => x.classList.toggle("on", x === b));
-    render(b.dataset.filter);
-  });
-})();
-
-/* ---------- menu on phones + highlight the current section ---------- */
-(function(){
-  const links = document.getElementById("navLinks");
-  document.getElementById("navToggle").addEventListener("click", () => links.classList.toggle("open"));
-  links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
-
-  const anchors = [...links.querySelectorAll("a")];
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) anchors.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-    });
-  }, {rootMargin: "-45% 0px -50% 0px"});
-  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
-})();
-
-/* ---------- fade sections in while scrolling ---------- */
-(function(){
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, {threshold: .1});
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>

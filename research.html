@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research — Sanjay Shukla</title>
+<meta name="theme-color" content="#f4fafd">
+<meta name="description" content="Research of Sanjay Shukla: multiphase flows, quantum turbulence, neutron-star superfluids and self-gravitating condensates.">
+
+<!-- Logo as browser-tab icon -->
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Fonts: Instrument Serif (headings), Source Serif 4 (text), Inter (small labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- All colours, fonts and layout for every page live in style.css -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"><span></span><span></span></div>
+
+<!-- ================= NAVIGATION (same on every page; the current page is highlighted) ================= -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="brand" aria-label="Fluids across scales — home">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a9cc4"/><stop offset="1" stop-color="#6a5ae0"/></linearGradient></defs><path d="M25.28,24.88 L25.25,25.00 L25.21,25.13 L25.16,25.26 L25.09,25.38 L25.02,25.51 L24.93,25.63 L24.83,25.74 L24.71,25.85 L24.59,25.95 L24.45,26.05 L24.31,26.13 L24.15,26.21 L23.98,26.27 L23.81,26.32 L23.62,26.36 L23.43,26.38 L23.24,26.39 L23.03,26.38 L22.83,26.36 L22.63,26.32 L22.42,26.26 L22.22,26.18 L22.01,26.08 L21.82,25.97 L21.62,25.84 L21.44,25.69 L21.26,25.52 L21.10,25.34 L20.95,25.14 L20.81,24.93 L20.68,24.70 L20.58,24.45 L20.49,24.20 L20.42,23.93 L20.37,23.66 L20.34,23.37 L20.33,23.08 L20.35,22.79 L20.39,22.49 L20.46,22.20 L20.54,21.90 L20.66,21.61 L20.80,21.32 L20.96,21.04 L21.15,20.77 L21.36,20.51 L21.59,20.26 L21.85,20.03 L22.12,19.82 L22.42,19.62 L22.73,19.45 L23.07,19.30 L23.41,19.18 L23.78,19.08 L24.15,19.00 L24.53,18.96 L24.92,18.95 L25.32,18.96 L25.72,19.01 L26.11,19.09 L26.51,19.20 L26.90,19.34 L27.29,19.52 L27.66,19.72 L28.02,19.96 L28.37,20.23 L28.70,20.52 L29.00,20.85 L29.29,21.20 L29.55,21.58 L29.79,21.98 L29.99,22.40 L30.16,22.84 L30.31,23.30 L30.41,23.78 L30.48,24.26 L30.52,24.76 L30.51,25.26 L30.47,25.77 L30.39,26.27 L30.26,26.78 L30.10,27.27 L29.90,27.76 L29.66,28.24 L29.38,28.70 L29.06,29.15 L28.71,29.57 L28.32,29.97 L27.90,30.34 L27.44,30.68 L26.96,30.99 L26.45,31.26 L25.91,31.50 L25.36,31.69 L24.78,31.85 L24.19,31.96 L23.59,32.03 L22.97,32.05 L22.36,32.02 L21.74,31.95 L21.12,31.82 L20.51,31.65 L19.91,31.43 L19.32,31.17 L18.74,30.86 L18.19,30.50 L17.67,30.10 L17.17,29.65 L16.70,29.16 L16.27,28.64 L15.87,28.08 L15.52,27.48 L15.21,26.86 L14.94,26.21 L14.72,25.53 L14.56,24.84 L14.45,24.13 L14.39,23.40 L14.38,22.67 L14.44,21.93 L14.54,21.20 L14.71,20.47 L14.93,19.74 L15.21,19.04 L15.54,18.35 L15.93,17.68 L16.37,17.04 L16.87,16.43 L17.41,15.85 L17.99,15.31 L18.63,14.82 L19.30,14.37 L20.01,13.97 L20.75,13.62 L21.52,13.33 L22.32,13.10 L23.14,12.92 L23.97,12.81 L24.82,12.76 L25.68,12.78 L26.53,12.86 L27.39,13.01 L28.23,13.22 L29.07,13.50 L29.88,13.84 L30.68,14.25 L31.44,14.71 L32.17,15.24 L32.87,15.83 L33.52,16.47 L34.13,17.16 L34.68,17.90 L35.18,18.69 L35.62,19.52 L36.00,20.38 L36.32,21.28 L36.57,22.20 L36.75,23.15 L36.86,24.11 L36.89,25.08 L36.85,26.06 L36.74,27.04 L36.55,28.02 L36.29,28.98 L35.95,29.93 L35.54,30.85 L35.06,31.75 L34.51,32.61 L33.89,33.43 L33.21,34.21 L32.46,34.94 L31.66,35.61 L30.80,36.22 L29.90,36.77 L28.95,37.26 L27.96,37.67 L26.94,38.01 L25.89,38.27 L24.81,38.46 L23.72,38.56 L22.62,38.58 L21.51,38.51 L20.41,38.36 L19.31,38.13 L18.23,37.81 L17.17,37.41 L16.14,36.93 L15.14,36.37 L14.18,35.73 L13.27,35.02 L12.41,34.23 L11.60,33.38 L10.86,32.47 L10.19,31.49 L9.59,30.47 L9.07,29.39 L8.62,28.28 L8.27,27.12 L7.99,25.94 L7.81,24.73 L7.72,23.51 L7.72,22.28 L7.81,21.04 L8.00,19.81 L8.28,18.59 L8.66,17.39 L9.12,16.22 L9.68,15.08 L10.32,13.98 L11.05,12.92 L11.87,11.92 L12.75,10.98 L13.72,10.10 L14.75,9.29 L15.84,8.57 L16.99,7.92 L18.19,7.36 L19.44,6.89 L20.72,6.51 L22.04,6.23 L23.38,6.05 L24.74,5.97 L26.10,5.99 L27.47,6.12 L28.82,6.35 L30.17,6.68 L31.49,7.12 L32.78,7.65 L34.03,8.29 L35.23,9.02 L36.38,9.84 L37.47,10.76 L38.50,11.75 L39.44,12.83 L40.31,13.98 L41.10,15.19 L41.79,16.47 L42.39,17.81 L42.88,19.19 L43.28,20.61 L43.56,22.06 L43.74,23.53 L43.80,25.02 L43.75,26.52 L43.59,28.02 L43.32,29.50 L42.93,30.97 L42.43,32.41 L41.82,33.81 L41.10,35.17 L40.28,36.48 L39.36,37.73 L38.34,38.91 L37.23,40.01 L36.04,41.03 L34.77,41.96 L33.43,42.80 L32.02,43.53 L30.55,44.16" fill="none" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="url(#logoGrad)"/></svg>
+    <span>Fluids across scales</span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <ul id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="research.html" class="active" aria-current="page">Research</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="thesis.html">Thesis</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a class="cv" href="CV_Sanjay_Shukla.pdf" target="_blank" rel="noopener">CV</a></li>   <!-- the CV opens in a new tab -->
+  </ul>
+</nav>
+
+<main>
+
+<section id="research" class="page-first">
+  <div class="container">
+    <h1 class="page-title reveal">Research</h1>
+    <p class="tagline reveal">Vortices, turbulence, and nonlinear dynamics in quantum and classical fluids</p>
+    <div class="intro reveal">
+      <p>
+        My research explores the dynamics of complex fluid systems across a wide range of physical scales, from quantum
+        fluids at ultralow temperatures to classical multiphase flows and astrophysical condensates.
+      </p>
+      <p>
+        I am particularly interested in how vortices, instabilities, and nonlinear interactions govern the evolution and
+        statistical properties of these systems. Using theoretical models, numerical simulations, and statistical analysis,
+        I investigate the physical mechanisms underlying turbulent and nonequilibrium phenomena.
+      </p>
+    </div>
+
+    <h3 class="subhead reveal">Research directions</h3>
+    <ol class="directions reveal">   <!-- each item jumps to its section below -->
+      <li><a href="#theme-4"><span class="n">1</span>Multiphase flows and complex fluid turbulence</a></li>
+      <li><a href="#theme-1"><span class="n">2</span>Quantum turbulence and superfluid dynamics</a></li>
+      <li><a href="#theme-2"><span class="n">3</span>Astrophysical superfluids: neutron stars and magnetars</a></li>
+      <li><a href="#theme-3"><span class="n">4</span>Self-gravitating condensates and dark matter</a></li>
+    </ol>
+
+    <p class="span-note reveal">
+      My research spans an extraordinary range of physical scales, from quantised vortex cores in superfluid helium to the
+      large-scale structure of dark-matter condensates. Despite the differences in these physical systems, vortices,
+      nonlinear interactions, and collective dynamics provide recurring themes throughout my work.
+    </p>
+
+    <div class="scales reveal">
+      <div><div class="mag">10<sup>−9</sup> m</div><div class="lbl">Quantum vortex cores in helium</div></div>
+      <div><div class="mag">10<sup>−6</sup> m</div><div class="lbl">Nanowires that trap single vortices</div></div>
+      <div><div class="mag">10<sup>−3</sup> m</div><div class="lbl">Droplets and liquid ligaments</div></div>
+      <div><div class="mag">10<sup>4</sup> m</div><div class="lbl">Neutron stars</div></div>
+      <div><div class="mag">10<sup>20</sup> m</div><div class="lbl">Dark-matter haloes</div></div>
+    </div>
+
+    <!--
+      HOW TO ADD A FIGURE OR MOVIE TO A THEME
+      1. Make a folder called "figures" next to index.html and put your file in it.
+      2. In the theme below, delete the whole <div class="placeholder">...</div>
+      3. Put ONE of these in its place:
+           <img src="figures/my-figure.png" alt="Short description">
+           <video src="figures/my-movie.mp4" autoplay muted loop playsinline></video>
+      4. Edit the <figcaption> text underneath.
+      Tip: if the picture gets cropped, change  class="frame"  to  class="frame contain"
+    -->
+
+    <div class="themes">
+
+      <!-- Theme: current postdoc work (shown first) -->
+      <article class="theme reveal" id="theme-4">
+        <div>
+          <span class="now">Current research · TU Eindhoven</span>
+          <h3>Multiphase flows and complex fluid turbulence</h3>
+          <p>
+            My current research at Eindhoven University of Technology focuses on the dynamics of complex fluids and multiphase turbulent flows. These systems involve interacting fluid interfaces, droplets, particles, and nonlinear flow structures, giving rise to a wide range of dynamical phenomena.
+          </p>
+          <p>
+            Working with Federico Toschi, I investigate problems such as liquid ligament breakup in the presence of solid particles, droplet dynamics, emulsions in turbulent flows, and the influence of odd viscosity on turbulent transport and energy transfer.
+          </p>
+          <p>
+            A central goal is to understand how interfacial dynamics, particle–fluid interactions, and non-dissipative transport mechanisms modify the behaviour of complex fluid systems.
+          </p>
+          <div class="topics">
+            <span>Research topics</span>
+            <ul>
+              <li>Droplet dynamics and breakup</li>
+              <li>Liquid ligament instability and pinch-off</li>
+              <li>Particle–fluid interactions</li>
+              <li>Emulsions and multiphase turbulence</li>
+              <li>Odd viscosity and nonlinear fluid dynamics</li>
+            </ul>
+          </div>
+          <div class="papers">
+            <span>Related publications</span>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2605.19774" target="_blank" rel="noopener">Self-similar breakup of a liquid ligament with a solid particle</a> — arXiv (2026)</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="media">
+          <div class="frame">
+              <video src="lig.mov" autoplay muted loop playsinline></video>
+          </div>
+          <figcaption>Numerical investigation of liquid ligament breakup in the presence of a solid particle, highlighting the complex interfacial dynamics and self-similar behaviour during pinch-off.</figcaption>
+        </figure>
+      </article>
+
+      <!-- PhD work. To hide the small grey label above a theme, delete its <span class="now phd">…</span> line -->
+      <article class="theme reveal" id="theme-1">
+        <div>
+          <span class="now phd">PhD research · IISc Bangalore</span>
+          <h3>Quantum turbulence and superfluid dynamics</h3>
+          <p>
+            At temperatures below approximately 2&nbsp;K, liquid helium enters the superfluid state, where its rotation is carried by quantised vortices. The resulting quantum turbulence exhibits a rich interplay between discrete vortex structures and large-scale turbulent motion.
+          </p>
+          <p>
+            My research investigates the statistical properties and dynamics of quantum turbulence using the two-fluid Hall–<wbr>Vinen–<wbr>Bekharevich–<wbr>Khalatnikov (HVBK) model and the Gross–Pitaevskii equation. I have studied particle transport in superfluid coflow and counterflow, the statistical properties of turbulent vortex tangles, and the capture and release of individual quantum vortices by vibrating nanowires.
+          </p>
+          <div class="topics">
+            <span>Research topics</span>
+            <ul>
+              <li>Statistical properties of quantum turbulence</li>
+              <li>Particle transport in superfluid turbulence</li>
+              <li>Quantised vortex dynamics and trapping</li>
+              <li>Numerical modelling of superfluid systems</li>
+            </ul>
+          </div>
+          <div class="papers">
+            <span>Related publications</span>
+            <ul>
+              <li><a href="https://arxiv.org/abs/1905.01507" target="_blank" rel="noopener">Statistical properties of superfluid turbulence in ⁴He</a> — Physical Review E (2023)</li>
+              <li><a href="https://arxiv.org/abs/2110.09801" target="_blank" rel="noopener">Inertial particles in superfluid turbulence</a> — Physics of Fluids (2023)</li>
+              <li><a href="https://arxiv.org/abs/2410.06650" target="_blank" rel="noopener">Capture and release of quantum vortices</a> — Physical Review B (2025)</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="media">
+          <div class="frame">
+             <video src="vortex_tangle_web.mp4" poster="vortex_tangle_poster.jpg" autoplay muted loop playsinline></video> 
+          </div>
+          <figcaption>A turbulent tangle of quantised vortices</figcaption>
+        </figure>
+      </article>
+
+      <article class="theme reveal" id="theme-2">
+        <div>
+          <span class="now phd">PhD research · IISc Bangalore</span>
+          <h3>Astrophysical superfluids: neutron stars and magnetars</h3>
+          <p>
+            Neutron stars provide a fascinating setting in which quantum fluids and superconducting matter operate under extreme conditions. Their interiors are believed to contain neutron superfluids and proton superconductors, where the interactions between quantised vortices and magnetic flux tubes can influence stellar rotation and magnetic-field evolution.
+          </p>
+          <p>
+            My research investigates the dynamics of these astrophysical superfluids, with particular emphasis on pulsar glitches and magnetar evolution. Using Gross–Pitaevskii–Poisson-based models, I have explored how vortex–flux-tube interactions can produce sudden changes in stellar rotation. My ongoing work extends these ideas to magnetars, investigating their magnetic-field evolution and possible gravitational-wave signatures.
+          </p>
+          <div class="topics">
+            <span>Research topics</span>
+            <ul>
+              <li>Neutron-star superfluidity</li>
+              <li>Quantised vortices and magnetic flux tubes</li>
+              <li>Pulsar glitches</li>
+              <li>Magnetar dynamics and magnetic-field evolution</li>
+              <li>Gravitational-wave signatures of astrophysical superfluids</li>
+            </ul>
+          </div>
+          <div class="papers">
+            <span>Related publications</span>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2405.12127" target="_blank" rel="noopener">A minimal model for pulsar glitches</a> — Physical Review D (2024)</li>
+              <li><a href="https://arxiv.org/abs/2503.12064" target="_blank" rel="noopener">Dynamics of superfluid–superconducting magnetars</a> — arXiv (2025)</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="media">
+          <div class="frame">
+              <img src="neutron_star.jpeg" alt="Vortices in a neutron star">
+          </div>
+          <figcaption>Schematic illustration of quantised vortices and magnetic flux tubes in the interior of a neutron star. The interactions between these structures can influence stellar rotation and trigger pulsar glitches.</figcaption>
+        </figure>
+      </article>
+
+      <article class="theme reveal" id="theme-3">
+        <div>
+          <span class="now phd">PhD research · IISc Bangalore</span>
+          <h3>Self-gravitating condensates and dark matter</h3>
+          <p>
+            Ultralight bosonic dark matter provides an intriguing connection between quantum mechanics and cosmology. In these models, dark matter can be described as a large-scale self-gravitating Bose–Einstein condensate, whose dynamics are governed by the interplay between quantum pressure, gravity, and nonlinear interactions.
+          </p>
+          <p>
+            My research investigates the dynamics of these self-gravitating condensates using the Gross–Pitaevskii–Poisson framework. Through large-scale three-dimensional numerical simulations, I have studied gravitational collapse, phase transitions, the effects of temperature, and the emergence of turbulence and large-scale structures in bosonic and axionic condensates.
+          </p>
+          <div class="topics">
+            <span>Research topics</span>
+            <ul>
+              <li>Gross–Pitaevskii–Poisson dynamics</li>
+              <li>Self-gravitating Bose–Einstein condensates</li>
+              <li>Gravitational collapse and phase transitions</li>
+              <li>Turbulence and large-scale structures</li>
+              <li>Ultralight bosonic and axionic dark matter</li>
+            </ul>
+          </div>
+          <div class="papers">
+            <span>Related publications</span>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2311.01769" target="_blank" rel="noopener">Phase transitions in collapsed axionic condensates</a> — Physical Review D (2024)</li>
+              <li><a href="https://arxiv.org/abs/2502.20006" target="_blank" rel="noopener">Turbulence and large-scale structures in self-gravitating superfluids</a> — Physical Review Fluids (2025)</li>
+              <li>Self-gravitating superfluids: the Gross–Pitaevskii–Poisson framework — Philosophical Transactions of the Royal Society A (2026)</li>
+              <li><a href="https://doi.org/10.1103/PhysRevD.113.123516" target="_blank" rel="noopener">Vortex retention in bosonic and axionic condensates</a> — Physical Review D (2026)</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="media">
+          <div class="frame">
+              <video src="DMH_wave.mp4" autoplay muted loop playsinline aria-label="A giant matter wave oscillating across the dark-matter halo around the Milky Way"></video>
+          </div>
+          <figcaption>Numerical simulation of a self-gravitating condensate, illustrating the formation and evolution of large-scale structures under the combined influence of quantum dynamics and gravity.</figcaption>
+        </figure>
+      </article>
+
+    </div>
+
+    <div class="methods reveal">
+      <h3>How I work</h3>
+      <p>
+        My research combines theoretical modelling, numerical simulations, and statistical analysis to investigate
+        nonlinear fluid phenomena.
+      </p>
+      <p>
+        I develop and implement numerical models for different physical systems, using methods ranging from spectral
+        simulations of quantum fluids to direct numerical simulations of classical multiphase flows. These simulations
+        are performed using parallel computing techniques, including MPI and OpenMP, and run on high-performance
+        computing clusters.
+      </p>
+      <p>
+        I am particularly interested in connecting the microscopic dynamics of individual structures, such as vortices,
+        droplets, and interfaces, to the macroscopic statistical behaviour of complex fluid systems.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container"><div class="foot">
+    <span>© 2026 Sanjay Shukla</span>
+    <span>Last updated November 2026</span>   <!-- change this when you update the page -->
+  </div></div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
