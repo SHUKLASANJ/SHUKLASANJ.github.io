@@ -425,3 +425,37 @@ a.more{font-family:var(--ui);font-size:.95rem;font-weight:500}
   .tp .head{grid-template-columns:1fr;gap:34px}
   .tp .cover{max-width:200px}
 }
+
+
+/* =========================================================
+   HOME first screen: four simulations on a half-circle ("fluids across scales")
+   Positions are % of the box, so it scales with the screen; text uses cqw (1cqw = 1% of the box width).
+   ========================================================= */
+.arc{position:relative;width:min(500px,100%);aspect-ratio:520/690;container-type:inline-size}
+.arc-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arc-line path{fill:none;stroke:#0a7fa1;stroke-opacity:.35;stroke-width:1.6;stroke-dasharray:4 6}
+.arc-item{position:absolute;inset:0;pointer-events:none;border:0;color:var(--ink);transition:opacity .3s ease}
+.arc-item > *{pointer-events:auto}
+.arc-item .disc{position:absolute;left:var(--x);top:var(--y);width:var(--d);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;
+  border:3px solid #fff;box-shadow:0 0 0 1px rgba(13,60,90,.12),0 14px 30px -14px rgba(20,90,130,.6);
+  transition:transform .35s ease,box-shadow .35s ease}
+.arc-item .disc video,.arc-item .disc img{width:100%;height:100%;object-fit:cover;display:block}
+.arc-item .lbl{position:absolute;left:var(--lx);top:var(--ly);transform:translateY(-50%);max-width:calc(100% - var(--lx));
+  font-family:var(--ui);font-size:2.7cqw;line-height:1.3;color:var(--muted);transition:color .3s ease}
+.arc-item .lbl b{display:block;font-family:var(--head);font-weight:400;font-size:5.4cqw;line-height:1.05;color:var(--ink);transition:color .3s ease}
+.arc-item .lbl sup{font-size:.6em}
+/* hover: the circle grows and glows, its label turns blue, the others fade back */
+.arc-item:hover .disc,.arc-item:focus-visible .disc{transform:scale(1.1);
+  box-shadow:0 0 0 1px rgba(10,127,161,.4),0 0 0 7px rgba(10,127,161,.18),0 22px 44px -16px rgba(10,90,140,.75)}
+.arc-item:hover .lbl,.arc-item:hover .lbl b{color:var(--accent)}
+.arc-item .disc{filter:none;transition:transform .35s ease,box-shadow .35s ease,filter .35s ease}
+.arc:has(.arc-item:hover) .arc-item:not(:hover) .disc{filter:saturate(.25) brightness(1.25) contrast(.8)}
+.arc:has(.arc-item:hover) .arc-item:not(:hover) .lbl{opacity:.45}
+.arc-cap{position:absolute;left:0;right:0;bottom:-5%;text-align:center;font-family:var(--ui);font-size:2.5cqw;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+@media (prefers-reduced-motion: reduce){ .arc-item .disc{transition:none} }
+@media (max-width:900px){ .arc{width:min(400px,100%);margin-bottom:24px} }
+
+/* visitor counter in the home-page footer */
+footer .visits{font-variant-numeric:tabular-nums}
+footer .visits::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.6;margin-right:8px;vertical-align:middle}

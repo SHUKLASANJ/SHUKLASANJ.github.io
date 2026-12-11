@@ -130,3 +130,16 @@ const PUBLICATIONS = [
   }, {threshold: .1});
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 })();
+
+/* ---------- visitor counter (home page footer) ----------
+   Shows the total number of visits to the whole site, counted by GoatCounter.
+   Change GOAT if your GoatCounter code is different. Hidden until GoatCounter answers. */
+(function(){
+  const GOAT = "shuklasanj";
+  const el = document.getElementById("visits");
+  if (!el) return;
+  fetch("https://" + GOAT + ".goatcounter.com/counter/TOTAL.json")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { el.textContent = d.count + " visits"; el.hidden = false; })
+    .catch(() => {});
+})();

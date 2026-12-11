@@ -132,18 +132,36 @@
       </div>
     </div>
 
-    <!-- Simulation movie, blended into the background. Change the video, caption or link here. -->
-    <!-- Two movies that slide in turn. Each slide has its own caption (data-cap) and link (data-link). -->
-    <a class="sim" href="research.html#theme-1" data-active="0">
-      <span class="stage"><span class="slides">
-        <span class="slide" data-link="research.html#theme-1" data-cap="A tangle of quantised vortices in superfluid helium">
-          <video src="hero_vortex.mp4" poster="hero_vortex_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></span>
-        <span class="slide dmh" data-link="research.html#theme-3" data-cap="A giant matter wave in the dark-matter halo of our galaxy">
-          <video src="hero_halo.mp4" poster="hero_halo_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></span>
-      </span></span>
-      <span class="cap"><b>From my simulations</b><span class="cap-text">A tangle of quantised vortices in superfluid helium</span></span>
-      <span class="dots" aria-hidden="true"><i></i><i></i></span>
-    </a>
+    <!-- ================= FLUIDS ACROSS SCALES: four simulations on a half-circle, growing with physical scale.
+         Each circle links to its research section. To change one, edit its video/img, scale and name below. -->
+    <div class="arc" aria-label="My research across length scales">
+      <svg class="arc-line" viewBox="0 0 520 690" aria-hidden="true">
+        <path d="M116.1,70.9 A270,270 0 0 1 125.3,597"/>
+      </svg>
+
+      <a class="arc-item" href="research.html#theme-1" style="--x:22.50%;--y:5.94%;--d:16.92%;--lx:41.73%;--ly:12.32%">
+        <span class="disc"><video src="arc_tangle.mp4" poster="arc_tangle_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></span>
+        <span class="lbl"><b>10<sup>−9</sup> m</b>Turbulent vortex tangle</span>
+      </a>
+      <a class="arc-item" href="research.html#theme-1" style="--x:43.08%;--y:17.68%;--d:20.77%;--lx:66.15%;--ly:25.51%">
+        <span class="disc"><video src="arc_wire.mp4" poster="arc_wire_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></span>
+        <span class="lbl"><b>10<sup>−6</sup> m</b>Vortices detection using nanowire</span>
+      </a>
+      <a class="arc-item" href="research.html#theme-4" style="--x:50.96%;--y:36.52%;--d:24.62%;--lx:77.88%;--ly:45.80%">
+        <span class="disc"><img src="arc_lig.jpg" alt=""></span>
+        <span class="lbl"><b>10<sup>−3</sup> m</b>Drops and liquid filament</span>
+      </a>
+      <a class="arc-item" href="research.html#theme-2" style="--x:42.12%;--y:57.25%;--d:28.85%;--lx:73.27%;--ly:68.12%">
+        <span class="disc"><img src="arc_star.jpg" alt=""></span>
+        <span class="lbl"><b>10<sup>4</sup> m</b>Vortices in neutron-star interior</span>
+      </a>
+      <a class="arc-item" href="research.html#theme-3" style="--x:12.31%;--y:72.61%;--d:33.85%;--lx:48.46%;--ly:85.36%">
+        <span class="disc"><video src="hero_halo.mp4" poster="hero_halo_poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></span>
+        <span class="lbl"><b>10<sup>20</sup> m</b>BEC on galactic scale</span>
+      </a>
+
+      <p class="arc-cap">From my simulations · from quantum vortices to galaxies</p>
+    </div>
 
     <a class="scroll-down" href="#about" aria-label="Scroll down to About me">
       <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -294,10 +312,13 @@
 <footer>
   <div class="container"><div class="foot">
     <span>© 2026 Sanjay Shukla</span>
-    <span>Last updated November 2026</span>   <!-- change this when you update the page -->
+    <span class="visits" id="visits" hidden></span>   <!-- visitor counter: filled in by site.js -->
+    <span>Last updated December 2026</span>   <!-- change this when you update the page -->
   </div></div>
 </footer>
 
 <script src="site.js"></script>
+<!-- Visitor statistics (GoatCounter: free, no cookies). Your account code is the part before .goatcounter.com -->
+<script data-goatcounter="https://shuklasanj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
