@@ -5,11 +5,11 @@
    COLOURS & FONTS — change them here
    ========================================================= */
 :root{
-  --bg:      #f4fafd;
+  --bg:      #f1efeb;   /* warm paper grey */
   --ink:     #0d2233;   /* headings */
   --body:    #2c4354;   /* text */
   --muted:   #5f7686;
-  --line:    rgba(13,60,90,.12);
+  --line:    rgba(60,50,40,.12);
   --accent:  #0a7fa1;   /* links & small highlights */
   --glass:   rgba(255,255,255,.6);
   --shadow:  0 24px 60px -30px rgba(20,90,130,.35);
@@ -33,7 +33,7 @@ em{font-style:italic}
 .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
 
 /* soft colour behind the page so the glass has something to blur */
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .ambient span{position:absolute;border-radius:50%;filter:blur(110px);opacity:.45}
 .ambient span:nth-child(1){width:40vw;height:40vw;left:-14vw;top:35vh;background:#c4f0fc}
 .ambient span:nth-child(2){width:34vw;height:34vw;right:-12vw;top:70vh;background:#e4defd}
